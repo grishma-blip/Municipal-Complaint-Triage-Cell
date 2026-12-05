@@ -1,0 +1,736 @@
+{
+  "mode_label": "Demo Mode (Simulated)",
+  "is_demo": true,
+  "model_name": "demo-mode-simulated",
+  "random_seed": 42,
+  "evaluated_count": 41,
+  "timestamp_utc": "2026-12-05T18:14:14Z",
+  "best_strategy_key": "few_shot",
+  "best_strategy_label": "Few-Shot",
+  "rate_limit_stopped": false,
+  "metrics": {
+    "zero_shot": {
+      "strategy_label": "Zero-Shot",
+      "total_records": 41,
+      "successful_predictions": 41,
+      "failed_api_requests": 0,
+      "valid_json_predictions": 41,
+      "department_accuracy": 0.6829268292682927,
+      "department_precision": 0.7462962962962963,
+      "department_recall": 0.6777777777777778,
+      "department_f1": 0.6894179894179894,
+      "priority_accuracy": 0.7317073170731707,
+      "priority_precision": 0.7484126984126984,
+      "priority_recall": 0.7351851851851853,
+      "priority_f1": 0.7163513150831992,
+      "location_accuracy": 0.7560975609756098,
+      "date_accuracy": 1.0,
+      "reference_accuracy": 1.0,
+      "avg_response_time_sec": 0.00010733451075261323,
+      "total_processing_time_sec": 0.012114041019231081,
+      "department_confusion_matrix": [
+        [
+          3,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          4
+        ]
+      ],
+      "priority_confusion_matrix": [
+        [
+          13,
+          5,
+          0
+        ],
+        [
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          4,
+          11
+        ]
+      ],
+      "department_report": {
+        "Water Supply": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1-score": 0.6,
+          "support": 5.0
+        },
+        "Electricity": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 4.0
+        },
+        "Sanitation and Waste Management": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Roads and Infrastructure": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1-score": 0.5714285714285714,
+          "support": 4.0
+        },
+        "Public Health": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 5.0
+        },
+        "Drainage and Sewerage": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 4.0
+        },
+        "Street Lighting": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1-score": 0.8888888888888888,
+          "support": 4.0
+        },
+        "Parks and Public Spaces": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Other / General Administration": {
+          "precision": 0.4,
+          "recall": 0.8,
+          "f1-score": 0.5333333333333333,
+          "support": 5.0
+        },
+        "accuracy": 0.6829268292682927,
+        "macro avg": {
+          "precision": 0.7462962962962963,
+          "recall": 0.6777777777777778,
+          "f1-score": 0.6894179894179894,
+          "support": 41.0
+        },
+        "weighted avg": {
+          "precision": 0.7467479674796748,
+          "recall": 0.6829268292682927,
+          "f1-score": 0.6926054974835463,
+          "support": 41.0
+        }
+      },
+      "priority_report": {
+        "High": {
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1-score": 0.8125,
+          "support": 18.0
+        },
+        "Medium": {
+          "precision": 0.4,
+          "recall": 0.75,
+          "f1-score": 0.5217391304347826,
+          "support": 8.0
+        },
+        "Low": {
+          "precision": 0.9166666666666666,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.8148148148148148,
+          "support": 15.0
+        },
+        "accuracy": 0.7317073170731707,
+        "macro avg": {
+          "precision": 0.7484126984126984,
+          "recall": 0.7351851851851853,
+          "f1-score": 0.7163513150831992,
+          "support": 41.0
+        },
+        "weighted avg": {
+          "precision": 0.8210801393728222,
+          "recall": 0.7317073170731707,
+          "f1-score": 0.7566130552609874,
+          "support": 41.0
+        }
+      },
+      "api_errors": []
+    },
+    "few_shot": {
+      "strategy_label": "Few-Shot",
+      "total_records": 41,
+      "successful_predictions": 41,
+      "failed_api_requests": 0,
+      "valid_json_predictions": 41,
+      "department_accuracy": 0.7317073170731707,
+      "department_precision": 0.8092592592592592,
+      "department_recall": 0.7333333333333334,
+      "department_f1": 0.7394179894179893,
+      "priority_accuracy": 0.7317073170731707,
+      "priority_precision": 0.7484126984126984,
+      "priority_recall": 0.7351851851851853,
+      "priority_f1": 0.7163513150831992,
+      "location_accuracy": 0.7560975609756098,
+      "date_accuracy": 1.0,
+      "reference_accuracy": 1.0,
+      "avg_response_time_sec": 6.546336936014819e-05,
+      "total_processing_time_sec": 0.010494499991182238,
+      "department_confusion_matrix": [
+        [
+          3,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          4
+        ]
+      ],
+      "priority_confusion_matrix": [
+        [
+          13,
+          5,
+          0
+        ],
+        [
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          4,
+          11
+        ]
+      ],
+      "department_report": {
+        "Water Supply": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 5.0
+        },
+        "Electricity": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 4.0
+        },
+        "Sanitation and Waste Management": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Roads and Infrastructure": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1-score": 0.5714285714285714,
+          "support": 4.0
+        },
+        "Public Health": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 5.0
+        },
+        "Drainage and Sewerage": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 4.0
+        },
+        "Street Lighting": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1-score": 0.8888888888888888,
+          "support": 4.0
+        },
+        "Parks and Public Spaces": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Other / General Administration": {
+          "precision": 0.4,
+          "recall": 0.8,
+          "f1-score": 0.5333333333333333,
+          "support": 5.0
+        },
+        "accuracy": 0.7317073170731707,
+        "macro avg": {
+          "precision": 0.8092592592592592,
+          "recall": 0.7333333333333334,
+          "f1-score": 0.7394179894179893,
+          "support": 41.0
+        },
+        "weighted avg": {
+          "precision": 0.8117886178861788,
+          "recall": 0.7317073170731707,
+          "f1-score": 0.7401664730933024,
+          "support": 41.0
+        }
+      },
+      "priority_report": {
+        "High": {
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1-score": 0.8125,
+          "support": 18.0
+        },
+        "Medium": {
+          "precision": 0.4,
+          "recall": 0.75,
+          "f1-score": 0.5217391304347826,
+          "support": 8.0
+        },
+        "Low": {
+          "precision": 0.9166666666666666,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.8148148148148148,
+          "support": 15.0
+        },
+        "accuracy": 0.7317073170731707,
+        "macro avg": {
+          "precision": 0.7484126984126984,
+          "recall": 0.7351851851851853,
+          "f1-score": 0.7163513150831992,
+          "support": 41.0
+        },
+        "weighted avg": {
+          "precision": 0.8210801393728222,
+          "recall": 0.7317073170731707,
+          "f1-score": 0.7566130552609874,
+          "support": 41.0
+        }
+      },
+      "api_errors": []
+    },
+    "cot_style": {
+      "strategy_label": "CoT-Style",
+      "total_records": 41,
+      "successful_predictions": 41,
+      "failed_api_requests": 0,
+      "valid_json_predictions": 41,
+      "department_accuracy": 0.7317073170731707,
+      "department_precision": 0.8092592592592592,
+      "department_recall": 0.7333333333333334,
+      "department_f1": 0.7394179894179893,
+      "priority_accuracy": 0.7317073170731707,
+      "priority_precision": 0.7484126984126984,
+      "priority_recall": 0.7351851851851853,
+      "priority_f1": 0.7163513150831992,
+      "location_accuracy": 0.7560975609756098,
+      "date_accuracy": 1.0,
+      "reference_accuracy": 1.0,
+      "avg_response_time_sec": 7.337516900606272e-05,
+      "total_processing_time_sec": 0.012436874967534095,
+      "department_confusion_matrix": [
+        [
+          3,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          4
+        ]
+      ],
+      "priority_confusion_matrix": [
+        [
+          13,
+          5,
+          0
+        ],
+        [
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          4,
+          11
+        ]
+      ],
+      "department_report": {
+        "Water Supply": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 5.0
+        },
+        "Electricity": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 4.0
+        },
+        "Sanitation and Waste Management": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Roads and Infrastructure": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1-score": 0.5714285714285714,
+          "support": 4.0
+        },
+        "Public Health": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 5.0
+        },
+        "Drainage and Sewerage": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 4.0
+        },
+        "Street Lighting": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1-score": 0.8888888888888888,
+          "support": 4.0
+        },
+        "Parks and Public Spaces": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Other / General Administration": {
+          "precision": 0.4,
+          "recall": 0.8,
+          "f1-score": 0.5333333333333333,
+          "support": 5.0
+        },
+        "accuracy": 0.7317073170731707,
+        "macro avg": {
+          "precision": 0.8092592592592592,
+          "recall": 0.7333333333333334,
+          "f1-score": 0.7394179894179893,
+          "support": 41.0
+        },
+        "weighted avg": {
+          "precision": 0.8117886178861788,
+          "recall": 0.7317073170731707,
+          "f1-score": 0.7401664730933024,
+          "support": 41.0
+        }
+      },
+      "priority_report": {
+        "High": {
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1-score": 0.8125,
+          "support": 18.0
+        },
+        "Medium": {
+          "precision": 0.4,
+          "recall": 0.75,
+          "f1-score": 0.5217391304347826,
+          "support": 8.0
+        },
+        "Low": {
+          "precision": 0.9166666666666666,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.8148148148148148,
+          "support": 15.0
+        },
+        "accuracy": 0.7317073170731707,
+        "macro avg": {
+          "precision": 0.7484126984126984,
+          "recall": 0.7351851851851853,
+          "f1-score": 0.7163513150831992,
+          "support": 41.0
+        },
+        "weighted avg": {
+          "precision": 0.8210801393728222,
+          "recall": 0.7317073170731707,
+          "f1-score": 0.7566130552609874,
+          "support": 41.0
+        }
+      },
+      "api_errors": []
+    }
+  }
+}

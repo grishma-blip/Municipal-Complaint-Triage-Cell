@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambergate Municipal Complaint Triage Cell</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <!-- Top Application Banner -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1>Ambergate Municipal Complaint Triage Cell</h1>
+        <p class="subtitle">AI-Powered Citizen Complaint Classification and Prompt Strategy Evaluation</p>
+      </div>
+
+      <!-- Execution Mode & Model Controls -->
+      <div class="mode-bar" aria-label="Execution Mode Controls">
+        <div class="control-group">
+          <label for="mode-select">Execution Mode</label>
+          <select id="mode-select" name="mode">
+            <option value="demo">Demo Mode (Simulated Offline)</option>
+            <option value="live" disabled>Live Gemini API (Key Required)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="model-select">Gemini Model</label>
+          <select id="model-select" name="model">
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          </select>
+        </div>
+        <span id="mode-status-pill" class="status-pill status-demo" role="status">
+          Demo Mode (Simulated)
+        </span>
+      </div>
+    </div>
+
+    <!-- Primary 5-Page Navigation -->
+    <nav class="main-nav" aria-label="Primary Sections">
+      <ul class="nav-list">
+        <li><button type="button" class="nav-btn" data-page="dashboard" aria-current="page">1. Dashboard</button></li>
+        <li><button type="button" class="nav-btn" data-page="analyze">2. Complaint Analysis</button></li>
+        <li><button type="button" class="nav-btn" data-page="compare">3. Prompt Strategy Comparison</button></li>
+        <li><button type="button" class="nav-btn" data-page="explorer">4. Dataset Explorer</button></li>
+        <li><button type="button" class="nav-btn" data-page="results">5. Evaluation Results</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-shell">
+    <!-- Global live status banner for notices and errors -->
+    <div id="global-banner" class="banner banner-info" role="status" hidden></div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: DASHBOARD                                         -->
+    <!-- ========================================================= -->
+    <section id="page-dashboard" class="page-view" aria-labelledby="heading-dashboard">
+      <div class="page-head">
+        <h2 id="heading-dashboard">Municipal Complaint Dataset Overview</h2>
+      </div>
+
+      <p class="banner banner-info">
+        <strong>Synthetic Dataset Notice:</strong> All complaint records are artificially generated for academic benchmarking and demonstration — not real government data.
+      </p>
+
+      <!-- KPI Summary Cards -->
+      <div class="kpi-grid" aria-label="Dataset Key Metrics">
+        <article class="kpi-card">
+          <h3>Total Complaints</h3>
+          <p id="kpi-total" class="kpi-value">--</p>
+        </article>
+        <article class="kpi-card">
+          <h3>Departments</h3>
+          <p id="kpi-depts" class="kpi-value">--</p>
+        </article>
+        <article class="kpi-card kpi-high">
+          <h3>High Priority</h3>
+          <p id="kpi-high" class="kpi-value">--</p>
+        </article>
+        <article class="kpi-card kpi-medium">
+          <h3>Medium Priority</h3>
+          <p id="kpi-medium" class="kpi-value">--</p>
+        </article>
+        <article class="kpi-card kpi-low">
+          <h3>Low Priority</h3>
+          <p id="kpi-low" class="kpi-value">--</p>
+        </article>
+      </div>
+
+      <!-- Dashboard Charts Grid -->
+      <div class="charts-grid">
+        <article class="card">
+          <h3>Complaints by Department</h3>
+          <div id="chart-dept-bars" class="bar-chart" role="img" aria-label="Horizontal bar chart of complaints per department"></div>
+        </article>
+
+        <article class="card">
+          <h3>Complaints by Priority</h3>
+          <div id="chart-prio-bars" class="bar-chart" role="img" aria-label="Bar chart of complaints per priority level"></div>
+        </article>
+
+        <article class="card">
+          <h3>Department Distribution by Priority</h3>
+          <div id="chart-dept-stacked" class="stacked-chart" role="img" aria-label="Stacked priority distribution across departments"></div>
+        </article>
+
+        <article class="card">
+          <h3>Priority Share</h3>
+          <div id="chart-prio-donut" class="donut-layout"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: COMPLAINT ANALYSIS                                -->
+    <!-- ========================================================= -->
+    <section id="page-analyze" class="page-view" aria-labelledby="heading-analyze" hidden>
+      <div class="page-head">
+        <h2 id="heading-analyze">Citizen Complaint Analysis (Side-by-Side Comparison)</h2>
+      </div>
+
+      <p id="analyze-mode-notice" class="banner banner-warning" hidden>
+        <strong>Demo Mode Active:</strong> Predictions below are locally simulated and are <strong>not</strong> produced by the live Google Gemini API.
+      </p>
+
+      <article class="card">
+        <h3>Quick Sample Complaints</h3>
+        <div class="preset-row">
+          <button type="button" class="btn btn-secondary preset-btn" data-preset="water">
+            Major Water Leakage (All Fields)
+          </button>
+          <button type="button" class="btn btn-secondary preset-btn" data-preset="electric">
+            Exposed Electrical Wires (Missing Date)
+          </button>
+          <button type="button" class="btn btn-secondary preset-btn" data-preset="park">
+            Routine Park Inquiry (Missing Location &amp; Ref)
+          </button>
+        </div>
+
+        <form id="analyze-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="complaint-input">
+              Citizen Complaint Text <span aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="complaint-input"
+              name="complaint_text"
+              rows="4"
+              required
+              aria-describedby="complaint-help complaint-error"
+              placeholder="Example: There is a major water leakage near Sector 15, Navi Mumbai. Complaint reference number MC1023. Reported on 4 December 2026."
+            ></textarea>
+            <span id="complaint-help" class="field-hint">
+              Enter any complaint; missing location, date, or reference numbers will be extracted as "Not Provided".
+            </span>
+            <span id="complaint-error" class="field-error" role="alert" hidden>
+              Please enter a non-empty citizen complaint before analyzing.
+            </span>
+          </div>
+
+          <div class="form-actions">
+            <button id="analyze-submit-btn" type="submit" class="btn btn-primary">
+              Analyze Complaint
+            </button>
+            <span id="analyze-status" class="inline-status" role="status"></span>
+          </div>
+        </form>
+      </article>
+
+      <!-- Side-by-Side Results Grid -->
+      <div id="analyze-results-grid" class="strategy-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: PROMPT STRATEGY COMPARISON                        -->
+    <!-- ========================================================= -->
+    <section id="page-compare" class="page-view" aria-labelledby="heading-compare" hidden>
+      <div class="page-head">
+        <h2 id="heading-compare">Prompt Strategy Comparison &amp; Benchmark</h2>
+      </div>
+
+      <details class="card disclosure">
+        <summary>How the Three Prompting Strategies Work</summary>
+        <ul id="strategy-descriptions-list" class="clean-list"></ul>
+      </details>
+
+      <article class="card">
+        <h3>Evaluation Configuration</h3>
+        <form id="eval-form" class="eval-form-grid">
+          <div class="field">
+            <label for="eval-dataset">Evaluation Dataset</label>
+            <select id="eval-dataset" name="dataset_source">
+              <option value="full">Stratified Test Split (Full Dataset)</option>
+              <option value="sample">Quick Sample Dataset (18 records)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eval-seed">Random Seed</label>
+            <input id="eval-seed" name="random_seed" type="text" inputmode="numeric" value="42" pattern="\d+">
+          </div>
+          <div class="field">
+            <label for="eval-split">Test Split Fraction</label>
+            <select id="eval-split" name="test_size">
+              <option value="0.25" selected>25% (~41 records)</option>
+              <option value="0.15">15% (~25 records)</option>
+              <option value="0.5">50% (~81 records)</option>
+              <option value="1.0">100% (All 162 records)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eval-max">Max Records (0 = all)</label>
+            <input id="eval-max" name="max_records" type="text" inputmode="numeric" value="0" pattern="\d+">
+          </div>
+          <div class="eval-submit-wrap">
+            <button id="run-eval-btn" type="submit" class="btn btn-primary">
+              Run Strategy Evaluation
+            </button>
+          </div>
+        </form>
+        <p id="eval-status" class="inline-status" role="status"></p>
+      </article>
+
+      <div id="compare-content" hidden>
+        <p id="eval-mode-banner" class="banner"></p>
+        <p id="best-strategy-banner" class="banner banner-success"></p>
+
+        <article class="card">
+          <h3>Side-by-Side Metric Comparison</h3>
+          <div tabindex="0" role="region" aria-labelledby="comparison-table-caption" class="table-wrapper">
+            <table>
+              <caption id="comparison-table-caption" class="visually-hidden">
+                Comparison metrics across Zero-Shot, Few-Shot, and CoT-Style prompting strategies
+              </caption>
+              <thead id="comparison-thead"></thead>
+              <tbody id="comparison-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="charts-grid">
+          <article class="card">
+            <h3>Classification &amp; Extraction Accuracy (%)</h3>
+            <div id="chart-compare-acc" class="grouped-chart"></div>
+          </article>
+
+          <article class="card">
+            <h3>Macro F1-Score &amp; Latency Comparison</h3>
+            <div id="chart-compare-f1" class="grouped-chart"></div>
+            <div id="chart-compare-latency" class="bar-chart mt-1"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head-row">
+            <h3>Confusion Matrices</h3>
+            <div class="field inline-field">
+              <label for="cm-strategy-select">Strategy</label>
+              <select id="cm-strategy-select">
+                <option value="zero_shot">Zero-Shot</option>
+                <option value="few_shot">Few-Shot</option>
+                <option value="cot_style">CoT-Style</option>
+              </select>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div id="cm-dept-container"></div>
+            <div id="cm-prio-container"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: DATASET EXPLORER                                  -->
+    <!-- ========================================================= -->
+    <section id="page-explorer" class="page-view" aria-labelledby="heading-explorer" hidden>
+      <div class="page-head">
+        <h2 id="heading-explorer">Synthetic Complaint Dataset Explorer</h2>
+      </div>
+
+      <article class="card">
+        <search>
+          <form id="explorer-filter-form" class="filter-grid">
+            <div class="field">
+              <label for="filter-search">Search Complaints</label>
+              <input
+                id="filter-search"
+                type="search"
+                name="q"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Search ID, text, location, or ref..."
+              >
+            </div>
+            <div class="field">
+              <label for="filter-dept">Department</label>
+              <select id="filter-dept" name="department">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-prio">Priority</label>
+              <select id="filter-prio" name="priority">
+                <option value="">All Priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="button" id="download-filtered-btn" class="btn btn-secondary">
+                Download Filtered CSV
+              </button>
+            </div>
+          </form>
+        </search>
+
+        <p id="explorer-count" class="inline-status" role="status"></p>
+
+        <div tabindex="0" role="region" aria-labelledby="dataset-table-caption" class="table-wrapper">
+          <table class="responsive-data-table">
+            <caption id="dataset-table-caption" class="visually-hidden">
+              Synthetic municipal complaints dataset records
+            </caption>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Department</th>
+                <th>Priority</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Reference #</th>
+                <th>Complaint Text</th>
+                <th>Inspect</th>
+              </tr>
+            </thead>
+            <tbody id="explorer-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: EVALUATION RESULTS                                -->
+    <!-- ========================================================= -->
+    <section id="page-results" class="page-view" aria-labelledby="heading-results" hidden>
+      <div class="page-head">
+        <h2 id="heading-results">Detailed Evaluation Results &amp; Reports</h2>
+      </div>
+
+      <div id="results-empty-notice" class="banner banner-info" hidden>
+        No evaluation results available yet. Open <strong>Prompt Strategy Comparison</strong> and click <strong>Run Strategy Evaluation</strong>.
+      </div>
+
+      <div id="results-body" hidden>
+        <article class="card">
+          <div class="card-head-row">
+            <div>
+              <h3>Exportable Reports</h3>
+              <p id="results-meta-line" class="field-hint"></p>
+            </div>
+            <div class="preset-row">
+              <a id="download-summary-link" class="btn btn-secondary" href="/api/download?type=summary&mode=demo">
+                Download Summary CSV
+              </a>
+              <a id="download-preds-link" class="btn btn-secondary" href="/api/download?type=predictions&mode=demo">
+                Download Predictions CSV
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Accessible Tablist for Per-Strategy Detailed Reports -->
+        <article class="card">
+          <h3>Per-Class Classification Reports</h3>
+          <div id="report-tablist" role="tablist" aria-label="Strategy Detailed Reports" class="tablist">
+            <button type="button" role="tab" id="tab-zero_shot" data-strategy="zero_shot" aria-selected="true">Zero-Shot</button>
+            <button type="button" role="tab" id="tab-few_shot" data-strategy="few_shot" aria-selected="false">Few-Shot</button>
+            <button type="button" role="tab" id="tab-cot_style" data-strategy="cot_style" aria-selected="false">CoT-Style</button>
+          </div>
+          <div id="report-tabpanel" role="tabpanel" aria-labelledby="tab-zero_shot" tabindex="0"></div>
+        </article>
+
+        <article class="card">
+          <h3>Per-Complaint Predictions Log</h3>
+          <div tabindex="0" role="region" aria-labelledby="preds-table-caption" class="table-wrapper">
+            <table>
+              <caption id="preds-table-caption" class="visually-hidden">
+                Per-complaint model predictions compared to ground-truth labels
+              </caption>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Strategy</th>
+                  <th>API OK</th>
+                  <th>Actual Dept</th>
+                  <th>Pred Dept</th>
+                  <th>Actual Prio</th>
+                  <th>Pred Prio</th>
+                  <th>Latency</th>
+                </tr>
+              </thead>
+              <tbody id="preds-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>Limitations of This Evaluation</h3>
+        <ol class="clean-list">
+          <li><strong>Synthetic Dataset Scope:</strong> The 162-record dataset is artificially generated and does not cover every nuance of real municipal call logs.</li>
+          <li><strong>Single-Label Ground Truth:</strong> Each record maps to one primary department, whereas real-world complaints can span multiple departments.</li>
+          <li><strong>Exact-Match Extraction Sensitivity:</strong> Location and reference checks rely on normalized string matching; minor wording differences count as misses.</li>
+          <li><strong>Demo Mode vs. Live Gemini API:</strong> Offline Demo Mode uses deterministic heuristics; genuine prompt-strategy differences require a live Gemini API key.</li>
+          <li><strong>Quota &amp; Network Variability:</strong> Live response latency depends on server load, and free-tier quotas can restrict large batch runs.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+
+  <!-- Native Modal Dialog for Inspecting Individual Dataset Records -->
+  <dialog id="record-dialog" closedby="any" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="dialog-title">Complaint Record Details</h2>
+        <button type="submit" value="close" class="btn btn-secondary" aria-label="Close modal">Close</button>
+      </div>
+      <dl id="dialog-details" class="details-list"></dl>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>Ambergate Municipal Complaint Triage Cell — Built with Python, Google Gen AI SDK, HTML5, CSS3, and Vanilla JavaScript.</p>
+  </footer>
+</body>
+</html>

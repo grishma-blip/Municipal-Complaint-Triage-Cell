@@ -1,0 +1,16 @@
+Metric,Zero-Shot,Few-Shot,CoT-Style
+Department Accuracy,68.29%,73.17%,73.17%
+Department Precision (Macro),74.63%,80.93%,80.93%
+Department Recall (Macro),67.78%,73.33%,73.33%
+Department F1-Score (Macro),68.94%,73.94%,73.94%
+Priority Accuracy,73.17%,73.17%,73.17%
+Priority Precision (Macro),74.84%,74.84%,74.84%
+Priority Recall (Macro),73.52%,73.52%,73.52%
+Priority F1-Score (Macro),71.64%,71.64%,71.64%
+Location Extraction Accuracy,75.61%,75.61%,75.61%
+Date Extraction Accuracy,100.00%,100.00%,100.00%
+Reference Number Accuracy,100.00%,100.00%,100.00%
+Average Response Time (s),0.0001s,0.0001s,0.0001s
+Total Processing Time (s),0.012s,0.010s,0.012s
+Successful Predictions,41 / 41,41 / 41,41 / 41
+Failed API Requests,0,0,0
